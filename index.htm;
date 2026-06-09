@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="test()">测试</button>
+<button onclick="test2()">测试2</button>
+
+
+
+<script>
+
+function test() {
+
+    alert(
+        "mediaDevices: " +
+        typeof navigator.mediaDevices
+    );
+
+}
+function test2(){
+
+    alert(location.href);
+
+}
+
+</script>
+
+</body>
+</html>
