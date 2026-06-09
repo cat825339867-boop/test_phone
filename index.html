@@ -2,27 +2,49 @@
 <html>
 <body>
 
-<button onclick="test()">测试</button>
-<button onclick="test2()">测试2</button>
+<button onclick="listDevices()">列出摄像头</button>
 
-
+<pre id="result"></pre>
 
 <script>
+async function listDevices() {
 
-function test() {
+    try {
 
-    alert(
-        "mediaDevices: " +
-        typeof navigator.mediaDevices
-    );
+        // 先申请权限
+        const stream =
+            await navigator.mediaDevices.getUserMedia({
+                video:true
+            });
 
+        stream.getTracks().forEach(t=>t.stop());
+
+        const devices =
+            await navigator.mediaDevices.enumerateDevices();
+
+        const cameras =
+            devices.filter(
+                d => d.kind === "videoinput"
+            );
+
+        document.getElementById("result")
+            .textContent =
+                JSON.stringify(
+                    cameras.map(c => ({
+                        label:c.label,
+                        deviceId:c.deviceId
+                    })),
+                    null,
+                    2
+                );
+
+    } catch(e) {
+
+        document.getElementById("result")
+            .textContent =
+                e.name + "\n" + e.message;
+    }
 }
-function test2(){
-
-    alert(location.href);
-
-}
-
 </script>
 
 </body>
